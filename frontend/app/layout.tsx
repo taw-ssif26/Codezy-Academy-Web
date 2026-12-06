@@ -21,6 +21,14 @@ export const metadata: Metadata = {
   description:
     "Codezy is a technology and learning community for young and beginner builders. Courses, bootcamps, events, contests, projects, mentorship, and opportunities — in one place.",
   metadataBase: new URL(siteUrl),
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon-32.png", type: "image/png", sizes: "32x32" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
     type: "website",
     title: "Codezy Academy — Build What Doesn't Exist",
