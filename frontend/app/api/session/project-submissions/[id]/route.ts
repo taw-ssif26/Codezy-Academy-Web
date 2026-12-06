@@ -1,0 +1,9 @@
+import {NextRequest,NextResponse} from "next/server";
+export async function DELETE(req:NextRequest,{params}:{params:Promise<{id:string}>}){
+ if(req.headers.get("sec-fetch-site")==="cross-site")return NextResponse.json({error:{message:"Invalid request."}},{status:403});const token=req.cookies.get("codezy_session")?.value;if(!token)return NextResponse.json({error:{message:"Sign in required."}},{status:401});const {id}=await params;if(!/^[a-f0-9-]{36}$/.test(id))return NextResponse.json({error:{message:"Not found."}},{status:404});
+ try{const res=await fetch(`${process.env.API_PROXY_URL??"http://localhost:8000"}/api/v1/me/project-submissions/${id}`,{method:"DELETE",headers:{authorization:`Bearer ${token}`},cache:"no-store"});return NextResponse.json(await res.json(),{status:res.status,headers:{"Cache-Control":"no-store"}});}catch{return NextResponse.json({error:{message:"Project service unavailable."}},{status:503});}
+}
+export async function PUT(req:NextRequest,{params}:{params:Promise<{id:string}>}){
+ if(req.headers.get("sec-fetch-site")==="cross-site"||!req.headers.get("content-type")?.startsWith("application/json"))return NextResponse.json({error:{message:"Invalid request."}},{status:403});const token=req.cookies.get("codezy_session")?.value;if(!token)return NextResponse.json({error:{message:"Sign in required."}},{status:401});const {id}=await params;if(!/^[a-f0-9-]{36}$/.test(id))return NextResponse.json({error:{message:"Not found."}},{status:404});
+ try{const upstream=await fetch(`${process.env.API_PROXY_URL??"http://localhost:8000"}/api/v1/me/project-submissions/${id}`,{method:"PUT",headers:{authorization:`Bearer ${token}`,"content-type":"application/json"},body:JSON.stringify(await req.json()),cache:"no-store"});return NextResponse.json(await upstream.json(),{status:upstream.status,headers:{"Cache-Control":"no-store"}});}catch{return NextResponse.json({error:{message:"Project service unavailable."}},{status:503});}
+}

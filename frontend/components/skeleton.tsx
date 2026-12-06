@@ -1,0 +1,4 @@
+export function SectionSkeleton({label="Loading content",cards=3}:{label?:string;cards?:number}){
+ return <div role="status" aria-live="polite" aria-busy="true" className="skeleton-section"><span className="sr-only">{label}…</span><div aria-hidden="true" className="skeleton-grid">{Array.from({length:cards},(_,i)=><div className="skeleton-card" key={i}><div className="skeleton-line short"/><div className="skeleton-line title"/><div className="skeleton-line"/><div className="skeleton-line medium"/></div>)}</div></div>;
+}
+export function PageSkeleton(){return <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20"><div aria-hidden="true" className="skeleton-heading"><div className="skeleton-line short"/><div className="skeleton-line title"/><div className="skeleton-line medium"/></div><SectionSkeleton label="Loading page" cards={6}/></div>}

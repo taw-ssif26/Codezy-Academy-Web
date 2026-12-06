@@ -1,0 +1,81 @@
+/* Shared semantic design tokens for Light, Dark, and Effects. */
+
+:root {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --radius-card: 14px;
+  --radius-control: 10px;
+
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --drift-duration: 9s;
+
+  /* Palette */
+  --color-paper: #f8f7f3; /* warm off-white */
+  --color-surface: #ffffff;
+  --color-ink: #101a2c; /* warm near-black */
+  --color-muted: #4d5b6d; /* warm gray */
+  --color-faint: #637184;
+  --color-line: #d9e1eb; /* warm hairline */
+  --color-accent: #006e68; /* vermilion — used sparingly */
+  --color-accent-strong: #00544f;
+  --color-accent-soft: #dbeeea;
+  --color-on-accent: #ffffff;
+  --color-danger: #b3261e;
+  --color-success: #2e7d4f;
+
+  /* Elevation: hairlines first, shadows only as a whisper */
+  --shadow-card: 0 1px 2px rgb(27 23 18 / 0.04);
+  --shadow-lift: 0 2px 6px rgb(27 23 18 / 0.05), 0 12px 32px rgb(27 23 18 / 0.08);
+
+  /* Fine blueprint grid for hero/sections (texture, not decoration) */
+  --grid-lines:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 79px,
+      rgb(27 23 18 / 0.045) 80px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 79px,
+      rgb(27 23 18 / 0.045) 80px
+    );
+}
+
+/* Reduced motion: kill drift/shimmer/animations globally. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --drift-duration: 0s;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Explicit modes share the same semantic tokens across every route. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #0d1420; --color-surface: #172233; --color-ink: #f1f5fa;
+  --color-muted: #b5c1d0; --color-faint: #a3b2c4; --color-line: #344357;
+  --color-accent: #8ddbd0; --color-accent-strong: #b3eee5; --color-accent-soft: #183a3a;
+  --color-on-accent: #101a2c; --color-danger: #ffaaa5; --color-success: #8bdbab;
+  --grid-lines: linear-gradient(#ffffff0b 1px, transparent 1px), linear-gradient(90deg, #ffffff0b 1px, transparent 1px);
+}
+:root[data-theme="effects"] {
+  color-scheme: dark;
+  --color-paper: #090f1b; --color-surface: #152436; --color-ink: #f3f9fb;
+  --color-muted: #b7cad1; --color-faint: #a7bec8; --color-line: #355366;
+  --color-accent: #7fe8cf; --color-accent-strong: #b5f5e4; --color-accent-soft: #173d43;
+  --color-on-accent: #071c1a; --color-danger: #ffaaa5; --color-success: #9ee9b6;
+  --grid-lines: linear-gradient(#7fe8cf16 1px, transparent 1px), linear-gradient(90deg, #7fe8cf16 1px, transparent 1px);
+}
+[data-theme="effects"] .blueprint-grid { background-size: 40px 40px; }
+[data-theme="effects"] .tech-window { box-shadow: 0 20px 65px #0007, 0 0 36px #3ebba521; }
