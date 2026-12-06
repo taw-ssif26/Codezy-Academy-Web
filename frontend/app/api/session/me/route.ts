@@ -6,7 +6,7 @@ async function forward(request: NextRequest, method: "GET" | "PATCH") {
   if (!token) return NextResponse.json({error:{message:"Sign in required."}},{status:401});
   try {
     const body = method === "PATCH" ? JSON.stringify(await request.json()) : undefined;
-    const upstream = await fetch(`${api}/api/v1/auth/me`, {method,headers:{authorization:`Bearer ${token}`,"content-type":"application/json"},body,cache:"no-store"});
+    const upstream = await fetch(`${api}/api/v1/auth/me`, {method,headers:{authorization:`Bearer ${token}`,"content-type":"application/json"},body,cache:"no-store",signal:AbortSignal.timeout(8000)});
     return NextResponse.json(await upstream.json(),{status:upstream.status,headers:{"Cache-Control":"no-store"}});
   } catch { return NextResponse.json({error:{message:"The account service is unavailable."}},{status:503}); }
 }

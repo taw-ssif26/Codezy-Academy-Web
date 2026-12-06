@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { SiteFooter, SiteNav } from "@/components/nav";
 import { Atmosphere } from "@/components/atmosphere";
+import { SessionProvider } from "@/components/session-state";
 import { FlightReveal } from "@/components/flight-reveal";
 import { ChatWidget } from "@/components/chat-widget";
 import { LoadingIntro } from "@/components/loading-intro";
@@ -46,10 +47,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"WebSite",name:"Codezy Academy",url:siteUrl}).replace(/</g,"\\u003c")}} />
         <LoadingIntro />
         <Atmosphere />
+        <SessionProvider>
         <SiteNav />
         <main>{children}</main>
         <FlightReveal />
         <SiteFooter />
+        </SessionProvider>
         <ChatWidget />
       </body>
     </html>

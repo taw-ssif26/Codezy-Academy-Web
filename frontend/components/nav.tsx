@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useSession } from "@/components/session-state";
 import { ThemeSelector } from "@/components/theme";
 import { SectionIcon } from "@/components/section-icon";
 
@@ -35,6 +36,7 @@ function Wordmark() {
 
 export function SiteNav() {
   const pathname = usePathname();
+  const session = useSession();
   const router = useRouter();
   const [dialHref, setDialHref] = useState<string | null>(null);
   const [dialSettled, setDialSettled] = useState(false);
@@ -121,7 +123,7 @@ export function SiteNav() {
       <div className="site-header-inner">
         <Wordmark />
         <div className="header-note" aria-hidden="true">A PLACE FOR CURIOUS MINDS <span> / </span> EST. FOR BUILDERS</div>
-        <div className="flex items-center gap-2"><ThemeSelector /><Link href="/login" className="header-signin hidden sm:inline-flex">Sign in</Link><Link href="/register" className="header-join hidden sm:inline-flex">Join Codezy</Link>
+        <div className="flex items-center gap-2"><ThemeSelector />{session.status === "signed-out" ? <><Link href="/login" className="header-signin hidden sm:inline-flex">Sign in</Link><Link href="/register" className="header-join hidden sm:inline-flex">Join Codezy</Link></> : session.status === "signed-in" ? <><Link href="/dashboard" className="header-join hidden sm:inline-flex">My dashboard</Link>{session.user?.role === "admin" && <Link href="/admin" className="header-signin hidden lg:inline-flex">Admin</Link>}</> : session.status === "unavailable" ? <Link href="/dashboard" className="header-signin hidden sm:inline-flex">Account</Link> : null}
           <button ref={menuButtonRef} type="button" aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(v => !v)} className="mobile-nav-button lg:hidden" aria-label={menuOpen ? "Close menu" : "Open menu"}><span aria-hidden="true">{menuOpen ? "×" : "☰"}</span></button>
         </div>
       </div>
@@ -151,12 +153,13 @@ export function SiteNav() {
       </nav>
       <p className="dial-instruction">Drag the dial · pause to explore <span className="sr-only">or select a link to navigate immediately</span></p>
       <div className="scroll-progress" aria-hidden="true" />
-      {menuOpen && <nav id="mobile-menu" aria-label="Mobile navigation" className="mobile-nav lg:hidden"><ul>{[{ href: "/", label: "Home" }, ...LINKS].map(link => <li key={link.href}><Link href={link.href} aria-current={isActive(link.href) ? "page" : undefined}><SectionIcon href={link.href}/>{link.label}</Link></li>)}<li><Link href="/login"><SectionIcon href="/login"/>Sign in</Link></li><li><Link href="/register"><SectionIcon href="/register"/>Join Codezy</Link></li></ul></nav>}
+      {menuOpen && <nav id="mobile-menu" aria-label="Mobile navigation" className="mobile-nav lg:hidden"><ul>{[{ href: "/", label: "Home" }, ...LINKS].map(link => <li key={link.href}><Link href={link.href} aria-current={isActive(link.href) ? "page" : undefined}><SectionIcon href={link.href}/>{link.label}</Link></li>)}{session.status === "signed-out" ? <><li><Link href="/login"><SectionIcon href="/login"/>Sign in</Link></li><li><Link href="/register"><SectionIcon href="/register"/>Join Codezy</Link></li></> : session.status === "signed-in" ? <><li><Link href="/dashboard"><SectionIcon href="/dashboard"/>My dashboard</Link></li>{session.user?.role === "admin" && <li><Link href="/admin"><SectionIcon href="/admin"/>Admin dashboard</Link></li>}</> : session.status === "unavailable" ? <li><Link href="/dashboard"><SectionIcon href="/dashboard"/>Account</Link></li> : null}</ul></nav>}
     </header>
   );
 }
 
 export function SiteFooter() {
+  const session = useSession();
   return (
     <footer className="border-t border-line bg-paper">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-3 sm:px-6">
@@ -189,8 +192,7 @@ export function SiteFooter() {
             Account
           </p>
           <ul className="mt-4 space-y-2.5 text-[15px]">
-            <li><Link href="/login" className="text-muted transition-colors hover:text-accent">Sign in</Link></li>
-            <li><Link href="/register" className="text-muted transition-colors hover:text-accent">Create account</Link></li>
+            {session.status === "signed-out" ? <><li><Link href="/login" className="text-muted transition-colors hover:text-accent">Sign in</Link></li><li><Link href="/register" className="text-muted transition-colors hover:text-accent">Create account</Link></li></> : session.status === "signed-in" ? <><li><Link href="/dashboard" className="text-muted transition-colors hover:text-accent">My dashboard</Link></li>{session.user?.role === "admin" && <li><Link href="/admin" className="text-muted transition-colors hover:text-accent">Admin dashboard</Link></li>}</> : session.status === "unavailable" ? <li><Link href="/dashboard" className="text-muted transition-colors hover:text-accent">Account</Link></li> : null}
             <li><Link href="/search" className="text-muted transition-colors hover:text-accent">Search</Link></li>
             <li><Link href="/community" className="text-muted transition-colors hover:text-accent">Community</Link></li>
           </ul>

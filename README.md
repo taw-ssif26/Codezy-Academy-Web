@@ -122,4 +122,3 @@ The learner dashboard inbox shows notifications for bootcamp application status 
 
 ### Project reporting
 Signed-in learners can privately report a published project. Administrators can dismiss reports or unpublish projects from **Project reports**; catalog management can restore a project after review. Reports are included in the reporter’s account export and removed on account deletion or deletion of the associated submitted project. This is not a complete community moderation system and does not send reporter outcome notifications.
-# Codezy-Academy-Web
