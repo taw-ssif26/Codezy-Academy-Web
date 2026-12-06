@@ -223,6 +223,9 @@ def reset_password(payload: PasswordResetConfirm, request: Request, db: Session 
 
 @router.get("/export")
 def export_account(user=Depends(get_current_user), db: Session = Depends(get_db)) -> dict:
+    from app.api.avatar import UserAvatar
+    import base64
+    avatar=db.get(UserAvatar,user.id)
     courses=db.scalars(select(Enrollment.course_slug).where(Enrollment.user_id==user.id).order_by(Enrollment.course_slug)).all()
     from app.modules.admin_mail import AdminMailCampaign, AdminMailDelivery
     mail=db.execute(select(AdminMailDelivery,AdminMailCampaign).join(AdminMailCampaign,AdminMailCampaign.id==AdminMailDelivery.campaign_id).where(AdminMailDelivery.user_id==user.id).order_by(AdminMailCampaign.created_at)).all()
@@ -240,7 +243,7 @@ def export_account(user=Depends(get_current_user), db: Session = Depends(get_db)
     from app.api.project_submissions import data as project_data
     projects=db.scalars(select(ProjectSubmission).where(ProjectSubmission.user_id==user.id).order_by(ProjectSubmission.created_at)).all()
     from app.api.bootcamp_applications import own_data
-    return {"data":{"profile":UserOut.model_validate(user).model_dump(),"enrolled_course_slugs":list(courses),"admin_email_records":[{"subject":c.subject,"body":c.body,"status":d.status,"created_at":c.created_at.isoformat()} for d,c in mail],"lesson_completions":[{"course_slug":c,"lesson_slug":l,"completed_at":t.isoformat()} for c,l,t in progress],"registered_event_slugs":list(events),"event_registrations":[{"event_slug":r.event_slug,"registered_at":r.created_at.isoformat()} for r in registrations],"event_waitlist":[{"event_slug":w.event_slug,"joined_at":w.joined_at.isoformat()} for w in waitlist],"event_attendance":[{"event_slug":a.event_slug,"attended_at":a.attended_at.isoformat()} for a in attendance],"project_reports":[report_data(r) for r in reports],"notifications":[notification_data(n) for n in notifications],"project_submissions":[project_data(p) for p in projects],"bootcamp_applications":[own_data(a) for a in applications],"bootcamp_course_access":[{"bootcamp_slug":b,"course_slug":c,"cohort_at":t.isoformat()} for b,c,t in access]}}
+    return {"data":{"profile":UserOut.model_validate(user).model_dump(),"avatar":({"content_type":"image/webp","base64":base64.b64encode(avatar.image).decode("ascii")} if avatar else None),"enrolled_course_slugs":list(courses),"admin_email_records":[{"subject":c.subject,"body":c.body,"status":d.status,"created_at":c.created_at.isoformat()} for d,c in mail],"lesson_completions":[{"course_slug":c,"lesson_slug":l,"completed_at":t.isoformat()} for c,l,t in progress],"registered_event_slugs":list(events),"event_registrations":[{"event_slug":r.event_slug,"registered_at":r.created_at.isoformat()} for r in registrations],"event_waitlist":[{"event_slug":w.event_slug,"joined_at":w.joined_at.isoformat()} for w in waitlist],"event_attendance":[{"event_slug":a.event_slug,"attended_at":a.attended_at.isoformat()} for a in attendance],"project_reports":[report_data(r) for r in reports],"notifications":[notification_data(n) for n in notifications],"project_submissions":[project_data(p) for p in projects],"bootcamp_applications":[own_data(a) for a in applications],"bootcamp_course_access":[{"bootcamp_slug":b,"course_slug":c,"cohort_at":t.isoformat()} for b,c,t in access]}}
 
 
 @router.post("/delete-account")
@@ -282,6 +285,8 @@ def delete_account(payload: DeleteAccountRequest, request: Request, current=Depe
     db.execute(delete(PasswordReset).where(PasswordReset.user_id==user.id))
     db.execute(delete(EmailVerification).where(EmailVerification.user_id==user.id))
     db.execute(delete(AuthSession).where(AuthSession.user_id==user.id))
+    from app.api.avatar import UserAvatar
+    db.execute(delete(UserAvatar).where(UserAvatar.user_id==user.id))
     db.delete(user);db.commit()
     return {"data":{"deleted":True}}
 

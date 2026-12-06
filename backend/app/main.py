@@ -12,7 +12,7 @@ import time
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import auth, catalog, health, team, learning, admin, admin_catalog, event_registrations, bootcamp_applications, project_submissions, media, cohorts, cohort_content, notifications, project_reports, admin_mail, chat, seo
+from app.api import auth, catalog, health, team, learning, admin, admin_catalog, event_registrations, bootcamp_applications, project_submissions, media, cohorts, cohort_content, notifications, project_reports, admin_mail, chat, seo, avatar
 from app.core.config import get_settings
 from app.core.errors import new_request_id, register_exception_handlers
 
@@ -106,6 +106,7 @@ def create_app() -> FastAPI:
     app.include_router(admin_mail.router, prefix="/api/v1")
     app.include_router(chat.router, prefix="/api/v1")
     app.include_router(seo.router, prefix="/api/v1")
+    app.include_router(avatar.router, prefix="/api/v1")
 
     return app
 

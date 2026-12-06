@@ -8,7 +8,7 @@ from sqlalchemy import engine_from_config, pool
 from app.core.config import get_settings
 from app.core.database import Base
 from app.core import rate_limit  # noqa: F401
-from app.api import chat, seo  # noqa: F401
+from app.api import chat, seo, avatar  # noqa: F401
 
 # Import all models so Alembic sees the full metadata.
 from app.modules import catalog, team, users, learning, admin  # noqa: F401

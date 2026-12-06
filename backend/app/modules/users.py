@@ -21,6 +21,7 @@ class User(Base):
     bio: Mapped[str] = mapped_column(Text, default="", nullable=False)
     location: Mapped[str] = mapped_column(String(120), default="", nullable=False)
     interests: Mapped[str] = mapped_column(String(300), default="", nullable=False)
+    avatar_version: Mapped[str | None] = mapped_column(String(32), nullable=True)
     role: Mapped[str] = mapped_column(String(20), default="student", nullable=False)  # student | admin
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     created_at: Mapped[datetime] = mapped_column(
@@ -97,6 +98,7 @@ class UserOut(BaseModel):
     name: str
     role: str
     email_verified: bool
+    avatar_version: str | None = None
     bio: str
     location: str
     interests: str

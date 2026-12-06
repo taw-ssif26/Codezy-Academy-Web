@@ -15,7 +15,11 @@ export function LoadingIntro() {
   return (
     <div className="loading-intro" aria-hidden="true">
       <div className="loading-intro-inner">
-        <div className="loading-intro-mark"><span>{"{"}</span><i /> <span>{"}"}</span></div>
+        <div className="loading-intro-logo">
+          {/* The locally hosted Codezy logo is decorative; the page is available underneath. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/codezy-mark.png" alt="" width="72" height="89" />
+        </div>
         <div className="loading-intro-wordmark">CODE<span>ZY</span></div>
         <div className="loading-intro-caption">A place for curious minds</div>
         <div className="loading-intro-line"><span /></div>

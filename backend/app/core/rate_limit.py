@@ -50,7 +50,7 @@ def limit_auth(request, db, action: str, identity: str | None = None):
     # Conservative peer limits to protect the server from credential stuffing,
     # plus account-keyed limits to constrain distributed attacks on one account.
     peer = request.client.host if request.client else 'unknown'
-    limits={'login':(120,10),'register':(30,5),'resend':(30,5),'verify':(60,20),'reset_request':(30,5),'reset_confirm':(60,20),'delete_account':(30,5),'admin_credentials':(30,5),'mfa_setup':(30,5),'mfa_confirm':(30,5),'mfa_replace':(30,5),'mfa_replace_confirm':(30,5),'event_registration':(60,20),'bootcamp_application':(30,5),'project_submission':(30,5),'media_upload':(30,10),'project_report':(30,5),'admin_mail':(20,10)}
+    limits={'login':(120,10),'register':(30,5),'resend':(30,5),'verify':(60,20),'reset_request':(30,5),'reset_confirm':(60,20),'delete_account':(30,5),'admin_credentials':(30,5),'mfa_setup':(30,5),'mfa_confirm':(30,5),'mfa_replace':(30,5),'mfa_replace_confirm':(30,5),'event_registration':(60,20),'bootcamp_application':(30,5),'project_submission':(30,5),'media_upload':(30,10),'project_report':(30,5),'admin_mail':(20,10),'avatar_upload':(30,5)}
     ip_limit,account_limit=limits[action]
     _increment(db,action+':peer',peer,60,ip_limit)
     if identity is not None:
